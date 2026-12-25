@@ -1,0 +1,114 @@
+to download shruti font
+step1. type on search bar ==> Gujarati Supplemental Fonts
+
+step2. https://gujarati.indiatyping.com/index.php/download-gujarati-font/gujarati-unicode-fonts
+
+shruti Regualr download link :-  https://gujarati.indiatyping.com/download-gujarati-font/unicode-gujarati-font/downloads/Shruti.ttf
+
+
+Shruti Bold download link :- https://gujarati.indiatyping.com/download-gujarati-font/unicode-gujarati-font/downloads/shruti-Bold.ttf
+
+
+step3. download that both file from the above links 
+
+step4. by using WinSCP drag and drop this both file at /tmp/ directory 
+
+step5. 
+[root@172 ~]#
+[root@172 ~]#
+[root@172 ~]# fc-list | grep -i shruti
+[root@172 ~]#
+[root@172 ~]# sudo mkdir -p /usr/share/fonts/shruti
+[root@172 ~]#
+[root@172 ~]#
+[root@172 ~]# sudo mv /tmp/Shruti.ttf /usr/share/fonts/shruti/
+[root@172 ~]#
+[root@172 ~]# sudo mv /tmp/shruti-Bold.ttf /usr/share/fonts/shruti/
+[root@172 ~]#
+[root@172 ~]# cd /usr/share/fonts/shruti/
+[root@172 shruti]#
+[root@172 shruti]#
+[root@172 shruti]#
+[root@172 shruti]# ls -lshrt
+total 464K
+232K -rw-r--r--. 1 root root 230K Jul 12 13:58 shruti-Bold.ttf
+232K -rw-r--r--. 1 root root 229K Jul 12 14:04 Shruti.ttf
+[root@172 shruti]#
+[root@172 shruti]#
+[root@172 shruti]#
+[root@172 shruti]# sudo chmod 644 /usr/share/fonts/shruti/Shruti.ttf
+[root@172 shruti]#
+[root@172 shruti]# sudo fc-cache -fv
+Font directories:
+        /usr/share/X11/fonts/Type1
+        /usr/share/X11/fonts/TTF
+        /root/.local/share/fonts
+        /usr/local/share/fonts
+        /usr/share/fonts
+===> long output <======
+
+
+/usr/share/fonts/thai-scalable: skipping, looped directory detected
+/usr/share/fonts/urw-base35: skipping, looped directory detected
+/usr/lib/fontconfig/cache: cleaning cache directory
+/root/.cache/fontconfig: not cleaning non-existent cache directory
+/root/.fontconfig: not cleaning non-existent cache directory
+/usr/bin/fc-cache-64: succeeded
+[root@172 shruti]#
+[root@172 shruti]#
+[root@172 shruti]#
+[root@172 shruti]#
+[root@172 shruti]#
+[root@172 shruti]# fc-list | grep -i shruti
+/usr/share/fonts/shruti/Shruti.ttf: Shruti:style=Regular
+/usr/share/fonts/shruti/shruti-Bold.ttf: Shruti:style=Bold
+[root@172 shruti]#
+[root@172 shruti]#
+[root@172 shruti]#
+[root@172 shruti]#
+[root@172 shruti]#
+[root@172 shruti]# echo -e "ગુજરાત એક સુંદર રાજ્ય છે\n\n<b>ગુજરાત એક સુંદર રાજ્ય છે (Bold)</b>" > /tmp/guj_test.txt
+[root@172 shruti]#
+[root@172 shruti]# less /tmp/guj_test.txt
+[root@172 shruti]#
+[root@172 shruti]#
+[root@172 shruti]# sudo dnf install pango
+Updating Subscription Management repositories.
+Red Hat Enterprise Linux 9 for x86_64 - AppStream (RPMs)                                  2.6 kB/s | 4.5 kB     00:01
+Red Hat Enterprise Linux 9 for x86_64 - AppStream (RPMs)                                  835 kB/s |  63 MB     01:17
+Red Hat Enterprise Linux 9 for x86_64 - BaseOS (RPMs)                                     844  B/s | 4.1 kB     00:04
+Red Hat Enterprise Linux 9 for x86_64 - BaseOS (RPMs)                                     773 kB/s |  66 MB     01:27
+Last metadata expiration check: 0:00:16 ago on Fri 11 Jul 2025 07:51:04 PM IST.
+Package pango-1.48.7-3.el9.x86_64 is already installed.
+Dependencies resolved.
+Nothing to do.
+Complete!
+[root@172 shruti]#
+[root@172 shruti]#
+
+[root@172 shruti]#
+[root@172 shruti]#
+[root@172 shruti]# pango-view --markup --font="Shruti 20" --output=shruti_gujarati_test.png /tmp/guj_test.txt
+[root@172 shruti]# ll
+total 480
+-rw-r--r--. 1 root root 235340 Jul 12 13:58 shruti-Bold.ttf
+-rw-r--r--. 1 root root  12633 Jul 12 14:13 shruti_gujarati_test.png
+-rw-r--r--. 1 root root 234280 Jul 12 14:04 Shruti.ttf
+[root@172 shruti]#
+[root@172 shruti]#
+[root@172 shruti]#
+[root@172 shruti]# pwd
+/usr/share/fonts/shruti
+[root@172 shruti]#
+[root@172 shruti]#
+
+
+go to WinSCP and click double tap to see is output of shruti regular and shruti bold gujarati font is currect or not.
+
+
+=====///Desclaimer///=====
+I have review this from my side , this all steps are correct and this font is working correct. 
+======///===///=====///=== 
+
+
+
